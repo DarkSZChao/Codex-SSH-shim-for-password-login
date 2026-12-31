@@ -2,6 +2,10 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
+**更新 — 2026 年 12 月**
+
+Codex 现已通过 `codex remote-control pair` 提供内置的 Remote Control 配对机制，用户无需在 Codex Desktop 中配置 SSH 密码认证，即可连接受支持的远程环境。本项目仍保留，供明确需要通过 SSH 连接的用户作为替代方案使用。
+
 这是一个**非官方**的 Windows OpenSSH 包装器，用于通过 Codex Desktop Remote SSH 连接采用密码认证的 Linux 主机。它适用于 Codex 使用 `-o BatchMode=yes` 启动 SSH、无法交互式输入密码的场景。
 
 包装器**仅在参数同时包含** `.env` 中 `TARGET_HOST` 指定的 SSH 别名和 `BatchMode=yes` 选项时修改 SSH 参数。其他调用直接交给真实的 Windows OpenSSH 客户端，不修改参数，也不额外设置认证环境变量。真实客户端继承原有的 stdin、stdout 和 stderr 句柄，不通过托管流复制数据。

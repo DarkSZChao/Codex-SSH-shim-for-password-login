@@ -2,6 +2,10 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
+**Update — December 2026**
+
+Codex now provides a built-in Remote Control pairing mechanism through `codex remote-control pair`, allowing users to connect to supported remote environments without configuring SSH password authentication in Codex Desktop. This project remains available as an alternative for users who specifically require SSH-based connections.
+
 An **unofficial** Windows OpenSSH wrapper for using Codex Desktop Remote SSH with a password-authenticated Linux host. It is intended for situations where Codex starts SSH with `-o BatchMode=yes` and cannot prompt for a password.
 
 The wrapper changes SSH arguments **only** when it sees both the SSH alias configured by `TARGET_HOST` in `.env` and the option `BatchMode=yes`. Everything else is handed to the real Windows OpenSSH client without modified arguments or additional authentication environment variables. It starts the real client with inherited stdin, stdout and stderr handles rather than copying data through managed streams.
